@@ -42,3 +42,4 @@ When (if) setting up MuJoCo:
     - Additionally to above, use python libraries to update the appearance of matplotlib, or have a '.mplstyle' file included with this project init.
 - Add pre-built documentation as an option, like in the build of jp2065_srcf.
 - Change the directories formatting from capitals to all lower case, to better reflect conventions and reliability in code where capitals in paths should be avoided.
+- Add `docs` to the project initialisation, separate it from the regular documentation with LaTeX by calling `Docs` `Documentation`, to clearly separate the two.
