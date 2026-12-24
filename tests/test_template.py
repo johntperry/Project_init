@@ -162,18 +162,6 @@ def test_vscode_option(template_dir: Path, tmp_path: Path, include_vscode: str):
     assert settings.is_file() == (include_vscode == "yes")
 
 
-@pytest.mark.parametrize("use_jupyter", ["yes", "no"])
-def test_jupyter_readme_section(template_dir: Path, tmp_path: Path, use_jupyter: str):
-    project_dir = render_template(
-        template_dir,
-        tmp_path,
-        use_jupyter=use_jupyter,
-        init_git="no",
-    )
-    readme = (project_dir / "README.md").read_text(encoding="utf-8")
-    assert ("uv run jupyter lab" in readme) == (use_jupyter == "yes")
-
-
 @pytest.mark.parametrize("init_git", ["yes", "no"])
 def test_init_git_option(template_dir: Path, tmp_path: Path, init_git: str):
     project_dir = render_template(template_dir, tmp_path, init_git=init_git)

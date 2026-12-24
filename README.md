@@ -57,7 +57,6 @@ uv run --with cookiecutter pytest -v
 - [x] Add template smoke tests and GitHub Actions CI
 - [ ] Move `[tool.pyright]` into the generated `pyproject.toml`, add `[tool.ruff]` defaults, populate `authors`, relax `requires-python`, and install dev tools (`pytest`, `ruff`) via `uv add --dev`
 - [ ] Implement `hooks/pre_prompt.py` to inherit defaults from a parent `project_defaults.json` when creating a sub-project
-- [ ] Explore consolidating `.gitignore` with `.venv/.gitignore` (keeping `.gitignore` tracked via an exception)
 - [ ] Update `latex_init` to stay in sync with these changes
 
 ### Documentation
