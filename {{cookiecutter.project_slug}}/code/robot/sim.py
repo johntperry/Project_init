@@ -14,8 +14,8 @@ from mujoco.glfw import glfw
 from simulation.lib import data_out, init_names
 from simulation.robot import RobotClassToImport
 
-from Code.robot.constants import *
-from Code.robot.control import create_1d_control_path
+from code.robot.constants import *
+from code.robot.control import create_1d_control_path
 
 ### ---------- PROPERTIES TO CHANGE ------------ ###
 

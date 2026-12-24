@@ -44,8 +44,10 @@ else:
 
 if MODEL_FOLDER == "blank":
     # Calculate the parameters desired
+    pass
 
 ### ---------- PLOTTING --------------- ###
 
 if MODEL_FOLDER == "blank":
     # Customised plotting for the specific file
+    pass

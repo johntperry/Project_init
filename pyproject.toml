@@ -19,3 +19,6 @@ package = false
 executionEnvironments = [
   { root = "Code" }
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

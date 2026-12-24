@@ -8,6 +8,10 @@ from pathlib import Path
 
 PROJECT_TYPE = "{{ cookiecutter.project_type }}"
 USE_JUPYTER = "{{ cookiecutter.use_jupyter }}" == "yes"
+INCLUDE_VSCODE = "{{ cookiecutter.include_vscode }}".lower() == "yes"
+INIT_GIT = "{{ cookiecutter.init_git }}".lower() == "yes"
+SKIP_UV = os.environ.get("PROJECT_INIT_SKIP_UV") == "1"
+SKIP_NETWORK = os.environ.get("PROJECT_INIT_SKIP_NETWORK") == "1"
 
 
 # Common tools
@@ -85,46 +89,38 @@ if USE_JUPYTER:
         "ipykernel",
     ]
 
-subprocess.run(["uv", "venv"], check=True)
+if not SKIP_UV:
+    try:
+        subprocess.run(["uv", "venv"], check=True)
+        if packages:
+            subprocess.run(
+                ["uv", "add", *packages],
+                check=True,
+            )
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        print(
+            """
+            uv failed while installing dependencies.
 
+            Try running:
+                uv sync
 
-try:
-    if packages:
-        subprocess.run(
-            ["uv", "add", *packages], 
-            check=True
+            manually after fixing the issue
+            """
         )
-except subprocess.CalledProcessError:
-    print(
-        """
-        uv failed while installing dependencies.
-
-        Try running:
-            uv sync
-
-        manually after fixing the issue
-        """
-    )
 
 # Remove robotics files if robotics preset not used
-
 if PROJECT_TYPE != "robotics":
-    robot_dir = Path.cwd() / "Code/robot"
+    robot_dir = Path.cwd() / "code/robot"
     if robot_dir.exists():
         shutil.rmtree(robot_dir)
-    
+
 
 # Check if the user wants to use the vscode preferences
-
-INCLUDE_VSCODE = "{{ cookiecutter.include_vscode }}".lower()
-
-if INCLUDE_VSCODE != "yes":
+if not INCLUDE_VSCODE:
     vscode_dir = Path.cwd() / ".vscode"
     if vscode_dir.exists():
         shutil.rmtree(vscode_dir)
-
-
-
 
 
 # ------------ Get most current git cheat-sheet added as a file locally. ------------- #
@@ -133,12 +129,22 @@ if INCLUDE_VSCODE != "yes":
 GIST_URL = "https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13/raw/b9888b4761076c5db987e06d4a532634b7052b75/conventional-commits-cheatsheet.md"
 
 # Target file path inside the generated project
-DESTINATION = "Docs/CONVENTIONS.md"
+DESTINATION = "CONVENTIONS.md"
 
-try:
-    urllib.request.urlretrieve(GIST_URL, DESTINATION)
-    print(f"✓ Downloaded latest Git Conventional Commits cheat sheet -> {DESTINATION}")
-except Exception as e:
-    print(f"✗ Failed to download cheat sheet: {e}")
+if not SKIP_NETWORK:
+    try:
+        urllib.request.urlretrieve(GIST_URL, DESTINATION)
+        print(f"✓ Downloaded latest Git Conventional Commits cheat sheet -> {DESTINATION}")
+    except Exception as e:
+        print(f"✗ Failed to download cheat sheet: {e}")
+
+
+# Optionally initialise a git repository
+if INIT_GIT:
+    try:
+        subprocess.run(["git", "init"], check=True)
+        print("✓ Initialised git repository")
+    except (FileNotFoundError, subprocess.CalledProcessError) as e:
+        print(f"✗ Failed to initialise git repository: {e}")
 
 print("Project ready!")

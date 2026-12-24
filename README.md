@@ -1,45 +1,72 @@
-This file uses cookiecutter to instantly generate a project folder in the format desired. 
+# Project_init
+
+A [Cookiecutter](https://cookiecutter.readthedocs.io/) template to quickly scaffold structured engineering, scientific, AI, and robotics projects using `uv`.
 
 ## Initialisation
 
-Generate this template from the command line in the folder desired using the command:
+Generate a new project from the command line in your target parent directory:
 
-`
+```bash
 python -m cookiecutter https://github.com/johntperry/Project_init.git
-`
-
-then inputting the names of desired arguments to finish the setup.
-
-To ensure modules install correctly, due to aggressive caching used by uv add the following exclusions from your antivirus software: (customise to the location of uv on your machine)
-- C:\Users\user\AppData\Local\uv\cache\
-- C:\Users\user\AppData\Roaming\uv\python\
-
-## Running code within the directory
-
-If running files within this directory, this is done via the command line and the following is run after cd-ing into the correct folder:
-
-`
-uv run python {file}.py
-`
-
-In Jupyter, to set up video properly, the ffmpeg path must be updated using the following (in a Jupyter notebook):
-
 ```
+
+Follow the prompts to configure the project name, profile, and options.
+
+> **Windows antivirus note:** Because `uv` aggressively caches packages, add exclusions for your `uv` cache and Python directories (adjust paths for your user account):
+> - `C:\Users\<user>\AppData\Local\uv\cache\`
+> - `C:\Users\<user>\AppData\Roaming\uv\python\`
+
+## Running Code
+
+From the generated project root, run Python files via `uv`:
+
+```bash
+uv run python code/<file>.py
+```
+
+### Jupyter Video Setup
+
+In Jupyter notebooks, configure `mediapy` to use the `imageio-ffmpeg` binary:
+
+```python
 ffmpeg_path = imageio_ffmpeg.get_ffmpeg_exe()
 media._config.ffmpeg_name_or_path = ffmpeg_path
 ```
 
-When (if) setting up MuJoCo:
-- Currently the MuJoCo version called is significantly older than the current best, due to ongoing issues with syncing across versions. If in future the version of MuJoCo (and Python) are wished to be updated, then refer to this issues log: https://github.com/google-deepmind/mujoco/issues/2275.
+### MuJoCo Notes
 
-### Future additions: (update latex init also)
-- Have a hook that allows a pre-prompt to check if there are any properties which can be inherited as a daughter file to a larger project.
-    - This should read the 'project_defaults' json and reduce the number of questions that need to be answered each time a folder is copied.
-- Add a hook to potentially append the .gitignore list to the __uv__ gitignore (in /.venv/), slightly cleaning up the appearance of the final production project.
-    - Consider also having an exception of the .gitignore itself to still be synced via git by adding an exception to the /.venv/ directory, allowing .gitignore within .venv to be synced.
-- Add different 'fundamental' python libraries/functions that would be valuable for different cases. For example:
-    - A plotting.py file, which has a bunch of useful shortcuts to clean up some of the matplotlib mess into a more pleasant format. Specifically, this should target the ease of use to plot more complex behaviours in one or two lines.
-    - Additionally to above, use python libraries to update the appearance of matplotlib, or have a '.mplstyle' file included with this project init.
-- Add pre-built documentation as an option, like in the build of jp2065_srcf.
-- Change the directories formatting from capitals to all lower case, to better reflect conventions and reliability in code where capitals in paths should be avoided.
-- Add `docs` to the project initialisation, separate it from the regular documentation with LaTeX by calling `Docs` `Documentation`, to clearly separate the two.
+- If updating the pinned MuJoCo / Python versions in the future, check [google-deepmind/mujoco#2275](https://github.com/google-deepmind/mujoco/issues/2275) for cross-version compatibility notes.
+
+## Running Template Tests
+
+Run the template smoke tests from this repository root:
+
+```bash
+uv run --with cookiecutter pytest -v
+```
+
+---
+
+## Roadmap
+
+### Template Structure & Tooling
+
+- [x] Use all-lowercase directory names in generated projects (`cad/`, `code/`, `docs/`, `docs_latex/`, `ecad/`, `ots/`, `tests/`)
+- [x] Separate Zensical Markdown docs (`docs/`) from LaTeX documents (`docs_latex/`)
+- [x] Generate a starter `README.md`, `tests/` suite, and optional `git init`
+- [x] Add template smoke tests and GitHub Actions CI
+- [ ] Move `[tool.pyright]` into the generated `pyproject.toml`, add `[tool.ruff]` defaults, populate `authors`, relax `requires-python`, and install dev tools (`pytest`, `ruff`) via `uv add --dev`
+- [ ] Implement `hooks/pre_prompt.py` to inherit defaults from a parent `project_defaults.json` when creating a sub-project
+- [ ] Explore consolidating `.gitignore` with `.venv/.gitignore` (keeping `.gitignore` tracked via an exception)
+- [ ] Update `latex_init` to stay in sync with these changes
+
+### Documentation
+
+- [ ] Add optional pre-built Zensical documentation scaffolding (e.g., `include_docs` prompt with `zensical.toml`, `docs/index.md`, and SRCF deployment workflow, as in `jp2065_srcf`)
+
+### Starter Libraries & Robotics Template
+
+- [ ] Add reusable Python utilities for common tasks:
+  - [ ] `plotting.py` with concise Matplotlib helpers for complex plots
+  - [ ] Bundled `.mplstyle` stylesheet (or styling library setup) for consistent figure appearance
+- [ ] Modernize `code/robot/sim.py` (`mujoco.viewer.launch_passive`), fix remaining bugs in `control.py`, `lib.py`, `robot.py`, and `analyse.py`, and add `pyarrow` for Parquet export

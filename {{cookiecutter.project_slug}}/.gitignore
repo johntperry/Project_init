@@ -40,6 +40,7 @@ env/
 *.bcf-SAVE-ERROR
 
 # Documentation
+CONVENTIONS.md
 */CONVENTIONS.md
 
 # Common 3D file types - MAY CHOOSE TO CHANGE AND ADD STEP FILES TO GIT, ONCE THE PROJECT IS FINISHED OR AT A SIGNIFICANT MILESTONE
@@ -56,9 +57,9 @@ env/
 *.gcode
 
 # Ignore all off-the-shelf parts as they only serve to clog up the git tree. Maybe include as a zip file when done.
-!/OTS/
-/OTS/*
-!**/OTS/.gitkeep
+!/ots/
+/ots/*
+!**/ots/.gitkeep
 
 # MATLAB file types
 *.slxc

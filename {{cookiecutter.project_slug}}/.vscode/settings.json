@@ -41,18 +41,18 @@
     "latex-workshop.latex.autoBuild.run": "onSave",
     "latex-workshop.latex.currentRecipe.name": "latexmk 🔃",
     "files.exclude": {
-        "**/Docs/*/*.aux": true,
-        "**/Docs/*/*.log": true,
-        "**/Docs/*/*.fls": true,
-        "**/Docs/*/*.fdb_latexmk": true,
-        "**/Docs/*/*.synctex.gz": true,
-        "**/Docs/*/*.bbl": true,
-        "**/Docs/*/*.blg": true,
-        "**/Docs/*/*.out": true,
-        "**/Docs/*/*.toc": true,
-        "**/Docs/*/*.lof": true,
-        "**/Docs/*/*.lot": true,
-        "**/Docs/*/*.bcf": true,
-        "**/Docs/*/*.run.xml": true
+        "**/docs_latex/**/*.aux": true,
+        "**/docs_latex/**/*.log": true,
+        "**/docs_latex/**/*.fls": true,
+        "**/docs_latex/**/*.fdb_latexmk": true,
+        "**/docs_latex/**/*.synctex.gz": true,
+        "**/docs_latex/**/*.bbl": true,
+        "**/docs_latex/**/*.blg": true,
+        "**/docs_latex/**/*.out": true,
+        "**/docs_latex/**/*.toc": true,
+        "**/docs_latex/**/*.lof": true,
+        "**/docs_latex/**/*.lot": true,
+        "**/docs_latex/**/*.bcf": true,
+        "**/docs_latex/**/*.run.xml": true
     }
 }

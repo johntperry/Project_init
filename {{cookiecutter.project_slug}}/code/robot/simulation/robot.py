@@ -8,8 +8,8 @@ import string
 import mujoco as mj
 import numpy as np
 
-from Code.robot.constants import *
-from Code.robot.control import Control, Waypoint
+from code.robot.constants import *
+from code.robot.control import Control, Waypoint
 
 
 class Robot:
