@@ -25,19 +25,19 @@ uv run pytest
 ## Project Structure
 
 ```text
-{{ cookiecutter.project_slug }}/
+{{ cookiecutter.project_slug }}/{% if cookiecutter.include_hardware == "yes" %}
 ├── cad/                  # CAD models, drawings, parts, and manufacturing/G-code
 │   ├── drawings/
 │   ├── manufacturing/
 │   │   └── gcode/
-│   └── parts/
+│   └── parts/{% endif %}
 ├── code/                 # Source code{% if cookiecutter.project_type == "robotics" %}
 │   └── robot/            # Robot control, simulation, and physical drivers{% endif %}
 ├── docs/                 # Project documentation (Zensical / Markdown)
 ├── docs_latex/           # LaTeX reports and non-Markdown documents
-│   └── research_documents/
+│   └── research_documents/{% if cookiecutter.include_hardware == "yes" %}
 ├── ecad/                 # Electrical CAD schematics and PCB layouts
-├── ots/                  # Off-the-shelf component files (gitignored)
+├── ots/                  # Off-the-shelf component files (gitignored){% endif %}
 ├── tests/                # Automated pytest test suite
 ├── project_defaults.json # Project metadata defaults
 └── pyproject.toml        # Project and dependency configuration

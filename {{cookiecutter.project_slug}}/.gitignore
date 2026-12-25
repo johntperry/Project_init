@@ -1,49 +1,95 @@
-# Python environments
+# =============================================================================
+# OS & Editor / IDE
+# =============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# =============================================================================
+# Secrets & Local Environment
+# =============================================================================
+.env
+.env.*
+!.env.example
+
+# =============================================================================
+# Python & Tooling
+# =============================================================================
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Python cache files
-**/__pycache__/
+# Bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
 
-# Type checking / linting
+# Packaging & build artifacts
+build/
+dist/
+*.egg-info/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Linting & type checking
+.ruff_cache/
+.mypy_cache/
 .pyright/
-
-# IDEs
-.vscode/*
-!.vscode/settings.json
-
-# Logs
-*.log
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Data structures
-*.parquet
+# =============================================================================
+# Data & Logs
+# =============================================================================
+*.log
 *.csv
+*.parquet
 
-# LaTeX-common filetypes
+# =============================================================================
+# Documentation & LaTeX
+# =============================================================================
+CONVENTIONS.md
+site/
+.cache/
+
+# LaTeX build artifacts
 *.aux
-*.bcf
-*.out
-*.gz
-*.dvi
-*.pdf
-*.png
 *.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.bcf-SAVE-ERROR
 *.blg
+*.dvi
 *.fdb_latexmk
 *.fls
+*.lof
+*.lot
+*.out
 *.run.xml
-*.bbl-SAVE-ERROR
-*.bcf-SAVE-ERROR
+*.synctex.gz
+*.toc
+docs_latex/**/*.pdf
 
-# Documentation
-CONVENTIONS.md
-*/CONVENTIONS.md
+# =============================================================================
+# MATLAB / Simulink
+# =============================================================================
+*.slxc
+*.slx.r*
+slprj/
+{%- if cookiecutter.include_hardware == "yes" %}
 
-# Common 3D file types - MAY CHOOSE TO CHANGE AND ADD STEP FILES TO GIT, ONCE THE PROJECT IS FINISHED OR AT A SIGNIFICANT MILESTONE
+# =============================================================================
+# Hardware: CAD, Manufacturing & Off-the-Shelf (OTS)
+# =============================================================================
+# 3D CAD exports (remove specific rules if committing milestone STEP files)
 *.step
 *.stp
 *.iges
@@ -52,25 +98,17 @@ CONVENTIONS.md
 *.obj
 *.3mf
 
-# G-code file types
-*.gcode.3mf
+# G-code / manufacturing
 *.gcode
+*.gcode.3mf
 
-# Ignore all off-the-shelf parts as they only serve to clog up the git tree. Maybe include as a zip file when done.
-!/ots/
+# Off-the-shelf (OTS) parts (keep directory placeholder tracked)
 /ots/*
-!**/ots/.gitkeep
+!/ots/.gitkeep
 
-# MATLAB file types
-*.slxc
-*.slx.r2026a
-*/slprj/*
-
-# Solidworks ownership lock and recovery pointers
+# SolidWorks lock, recovery, and simulation files
 ~$*.sld*
 ~$*.sd*
-
-# Solidworks simulation file types
 *.CWR
 *.DSP
 *.ELF
@@ -85,3 +123,4 @@ CONVENTIONS.md
 *.OUT
 *.STE
 *.STG
+{%- endif %}

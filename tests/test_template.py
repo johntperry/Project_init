@@ -150,6 +150,35 @@ def test_generate_all_profiles(template_dir: Path, tmp_path: Path, project_type:
     )
 
 
+@pytest.mark.parametrize("include_hardware", ["yes", "no"])
+def test_include_hardware_option(template_dir: Path, tmp_path: Path, include_hardware: str):
+    project_dir = render_template(
+        template_dir,
+        tmp_path,
+        include_hardware=include_hardware,
+        init_git="no",
+    )
+    has_hw = include_hardware == "yes"
+
+    for hw_dir in ("cad", "ecad", "ots"):
+        assert (project_dir / hw_dir).is_dir() == has_hw
+
+    readme = (project_dir / "README.md").read_text(encoding="utf-8")
+    gitignore = (project_dir / ".gitignore").read_text(encoding="utf-8")
+
+    for token in ("cad/", "ecad/", "ots/"):
+        assert (token in readme) == has_hw
+    assert ("/ots/*" in gitignore) == has_hw
+    assert ("*.step" in gitignore) == has_hw
+
+    if not has_hw:
+        readme_lower = readme.lower()
+        gitignore_lower = gitignore.lower()
+        for term in ("cad", "ecad", "ots"):
+            assert term not in readme_lower, f"Unexpected '{term}' in software-only README.md"
+            assert term not in gitignore_lower, f"Unexpected '{term}' in software-only .gitignore"
+
+
 @pytest.mark.parametrize("include_vscode", ["yes", "no"])
 def test_vscode_option(template_dir: Path, tmp_path: Path, include_vscode: str):
     project_dir = render_template(

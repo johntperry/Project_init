@@ -7,6 +7,7 @@ import urllib.request
 from pathlib import Path
 
 PROJECT_TYPE = "{{ cookiecutter.project_type }}"
+INCLUDE_HARDWARE = "{{ cookiecutter.include_hardware }}".lower() == "yes"
 USE_JUPYTER = "{{ cookiecutter.use_jupyter }}" == "yes"
 INCLUDE_VSCODE = "{{ cookiecutter.include_vscode }}".lower() == "yes"
 INIT_GIT = "{{ cookiecutter.init_git }}".lower() == "yes"
@@ -108,6 +109,14 @@ if not SKIP_UV:
             manually after fixing the issue
             """
         )
+
+# Remove hardware directories if the project has no physical hardware components
+if not INCLUDE_HARDWARE:
+    for hw_dir in ("cad", "ecad", "ots"):
+        hw_path = Path.cwd() / hw_dir
+        if hw_path.exists():
+            shutil.rmtree(hw_path)
+
 
 # Remove robotics files if robotics preset not used
 if PROJECT_TYPE != "robotics":
