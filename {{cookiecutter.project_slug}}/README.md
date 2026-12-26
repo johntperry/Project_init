@@ -1,5 +1,9 @@
 # {{ cookiecutter.project_name }}
 
+![AI Usage: None](https://img.shields.io/badge/AI%20Usage-None-brightgreen?style=flat-square)
+![AI Usage: Minimal](https://img.shields.io/badge/AI%20Usage-Minimal-yellowgreen?style=flat-square)
+![AI Usage: Significant](https://img.shields.io/badge/AI%20Usage-Significant-orange?style=flat-square)
+
 - **Author:** {{ cookiecutter.author_name }} ({{ cookiecutter.author_affiliation }})
 - **Profile:** `{{ cookiecutter.project_type }}`
 
