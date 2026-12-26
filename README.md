@@ -1,5 +1,7 @@
 # Project_init
 
+[![AI Usage: Minimal](https://img.shields.io/badge/AI%20Usage-Minimal-yellowgreen?style=flat-square)](#ai-usage-disclosure)
+
 A [Cookiecutter](https://cookiecutter.readthedocs.io/) template to quickly scaffold structured engineering, scientific, AI, and robotics projects using `uv`.
 
 ## Initialisation
@@ -69,3 +71,17 @@ uv run --with cookiecutter pytest -v
   - [ ] `plotting.py` with concise Matplotlib helpers for complex plots
   - [ ] Bundled `.mplstyle` stylesheet (or styling library setup) for consistent figure appearance
 - [ ] Modernize `code/robot/sim.py` (`mujoco.viewer.launch_passive`), fix remaining bugs in `control.py`, `lib.py`, `robot.py`, and `analyse.py`, and add `pyarrow` for Parquet export
+
+---
+
+## AI Usage Disclosure
+
+- **Overall level:** `Minimal`
+- **Notes:** AI was used minimally for basic boilerplate, template documentation updates, and smoke tests, with changes reviewed manually.
+
+| Area | Level | Notes |
+| --- | --- | --- |
+| Core code | `None` | Template structure and hooks maintained manually |
+| Tests & boilerplate | `Minimal` | Assisted with starter tests and template boilerplate |
+| UI & assets | `None` | No custom UI assets |
+| Docs & prose | `Minimal` | Assisted with concise README and disclosure updates |

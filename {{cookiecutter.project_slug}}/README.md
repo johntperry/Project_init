@@ -1,8 +1,10 @@
 # {{ cookiecutter.project_name }}
 
-![AI Usage: None](https://img.shields.io/badge/AI%20Usage-None-brightgreen?style=flat-square)
-![AI Usage: Minimal](https://img.shields.io/badge/AI%20Usage-Minimal-yellowgreen?style=flat-square)
-![AI Usage: Significant](https://img.shields.io/badge/AI%20Usage-Significant-orange?style=flat-square)
+<!-- Keep only the badge that matches this repository's AI usage level -->
+[![AI Usage: None](https://img.shields.io/badge/AI%20Usage-None-brightgreen?style=flat-square)](#ai-usage-disclosure)
+[![AI Usage: Minimal](https://img.shields.io/badge/AI%20Usage-Minimal-yellowgreen?style=flat-square)](#ai-usage-disclosure)
+[![AI Usage: Moderate](https://img.shields.io/badge/AI%20Usage-Moderate-yellow?style=flat-square)](#ai-usage-disclosure)
+[![AI Usage: Significant](https://img.shields.io/badge/AI%20Usage-Significant-orange?style=flat-square)](#ai-usage-disclosure)
 
 - **Author:** {{ cookiecutter.author_name }} ({{ cookiecutter.author_affiliation }})
 - **Profile:** `{{ cookiecutter.project_type }}`
@@ -51,3 +53,22 @@ uv run pytest
 
 - **`docs/`**: Markdown documentation for this project, built with Zensical.
 - **`docs_latex/`**: LaTeX source files, reports, and reference documents (`docs_latex/research_documents/`) that do not fit into Markdown.
+
+## AI Usage Disclosure
+
+- **Overall level:** `None` | `Minimal` | `Moderate` | `Significant` <!-- Keep only the applicable level -->
+- **Notes:** <!-- Briefly describe how AI was used and verified -->
+
+| Area | Level | Notes |
+| --- | --- | --- |
+| Core code | `None` | <!-- e.g., hand-written --> |
+| Tests & boilerplate | `None` | <!-- e.g., generated and reviewed --> |
+| UI & assets | `None` | <!-- e.g., layout or styling assistance --> |
+| Docs & prose | `None` | <!-- e.g., drafting or copy-editing --> |
+
+| Level | Definition |
+| --- | --- |
+| **None** | Zero AI usage in this repository. |
+| **Minimal** | AI used for basic boilerplate and tests. |
+| **Moderate** | AI used more significantly for advanced features, or heavily for a smaller portion of the project (e.g., UI design). |
+| **Significant** | AI used heavily in all aspects of the project (full "vibe coding"), with the developer solely steering the direction. |
