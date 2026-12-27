@@ -12,7 +12,8 @@
         "scientific",
         "AI",
         "robotics",
-        "demonstration"
+        "demonstration",
+        "game_dev"
     ],
 
     "include_hardware": [

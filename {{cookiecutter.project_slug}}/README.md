@@ -11,6 +11,46 @@
 
 ## Getting Started
 
+{% if cookiecutter.project_type == "game_dev" -%}
+Open the project root (`project.godot`) in **Godot 4**.
+
+## Project Structure
+
+```text
+{{ cookiecutter.project_slug }}/
+├── addons/               # Third-party and editor plugins
+├── assets/               # Imported runtime assets (audio, fonts, models, sprites, textures)
+│   ├── audio/
+│   │   ├── music/
+│   │   └── sfx/
+│   ├── fonts/
+│   ├── models/
+│   ├── sprites/
+│   └── textures/
+├── autoloads/            # Singleton / autoload scripts and scenes
+├── docs/                 # Game design docs & project documentation (.gdignore)
+├── raw_assets/           # Source art/audio files (Blender, Aseprite, etc.; .gdignore)
+├── resources/            # Custom Resource (.tres/.res) definitions and data
+├── scenes/               # Packed scenes (.tscn) organized by domain
+│   ├── entities/
+│   ├── levels/
+│   └── ui/
+├── scripts/              # GDScript source files (.gd)
+│   ├── components/
+│   ├── systems/
+│   └── utils/
+├── shaders/              # Shader files (.gdshader)
+├── tests/                # Automated tests (e.g. GUT / GdUnit4)
+├── .gitattributes        # Line-ending normalization
+├── project.godot         # Godot 4 project configuration
+└── project_defaults.json # Project metadata defaults
+```
+
+## Documentation
+
+- **`docs/`**: Markdown documentation and game design documents (ignored by Godot via `.gdignore`).
+- **`raw_assets/`**: Source art and audio files kept outside Godot's asset importer (via `.gdignore`).
+{%- else -%}
 Install or sync dependencies with [uv](https://docs.astral.sh/uv/):
 
 ```bash
@@ -53,6 +93,7 @@ uv run pytest
 
 - **`docs/`**: Markdown documentation for this project, built with Zensical.
 - **`docs_latex/`**: LaTeX source files, reports, and reference documents (`docs_latex/research_documents/`) that do not fit into Markdown.
+{%- endif %}
 
 ## AI Usage Disclosure
 

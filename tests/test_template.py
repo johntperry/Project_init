@@ -195,3 +195,92 @@ def test_vscode_option(template_dir: Path, tmp_path: Path, include_vscode: str):
 def test_init_git_option(template_dir: Path, tmp_path: Path, init_git: str):
     project_dir = render_template(template_dir, tmp_path, init_git=init_git)
     assert (project_dir / ".git").is_dir() == (init_git == "yes")
+
+
+@pytest.mark.parametrize("include_vscode", ["yes", "no"])
+def test_game_dev_profile(template_dir: Path, tmp_path: Path, include_vscode: str):
+    project_dir = render_template(
+        template_dir,
+        tmp_path,
+        project_type="game_dev",
+        include_hardware="yes",
+        include_vscode=include_vscode,
+        init_git="no",
+    )
+
+    # All generated directories must be strictly lowercase
+    for path in project_dir.rglob("*"):
+        if path.is_dir():
+            assert path.name == path.name.lower(), (
+                f"Non-lowercase directory found: {path.relative_to(project_dir)}"
+            )
+
+    # Best-practice Godot 4 folder structure
+    godot_dirs = [
+        "addons",
+        "assets",
+        "assets/audio",
+        "assets/audio/music",
+        "assets/audio/sfx",
+        "assets/fonts",
+        "assets/models",
+        "assets/sprites",
+        "assets/textures",
+        "autoloads",
+        "docs",
+        "raw_assets",
+        "resources",
+        "scenes",
+        "scenes/entities",
+        "scenes/levels",
+        "scenes/ui",
+        "scripts",
+        "scripts/components",
+        "scripts/systems",
+        "scripts/utils",
+        "shaders",
+        "tests",
+    ]
+    for rel_dir in godot_dirs:
+        assert (project_dir / rel_dir).is_dir(), f"Missing Godot directory: {rel_dir}"
+
+    # Godot-specific files exist and have no unrendered Jinja delimiters
+    for rel_file in [
+        "README.md",
+        "project.godot",
+        ".gitattributes",
+        ".gitignore",
+        "project_defaults.json",
+        "docs/.gdignore",
+        "raw_assets/.gdignore",
+    ]:
+        file_path = project_dir / rel_file
+        assert file_path.is_file(), f"Missing file: {rel_file}"
+        content = file_path.read_text(encoding="utf-8")
+        assert "{{" not in content and "}}" not in content, (
+            f"Unrendered Jinja template tag in {rel_file}"
+        )
+
+    # Python / engineering directories and files are removed
+    for absent_path in ("cad", "ecad", "ots", "code", "docs_latex", "pyproject.toml", "tests/test_smoke.py"):
+        assert not (project_dir / absent_path).exists(), f"Unexpected path in game_dev project: {absent_path}"
+
+    # Config sanity checks
+    defaults = json.loads((project_dir / "project_defaults.json").read_text(encoding="utf-8"))
+    assert defaults["project_slug"] == "my_personal_project"
+
+    gitignore = (project_dir / ".gitignore").read_text(encoding="utf-8")
+    assert ".godot/" in gitignore
+
+    readme = (project_dir / "README.md").read_text(encoding="utf-8")
+    assert "project.godot" in readme
+
+    project_godot = (project_dir / "project.godot").read_text(encoding="utf-8")
+    assert 'config/name="My Personal Project"' in project_godot
+
+    # VS Code option respected
+    settings = project_dir / ".vscode" / "settings.json"
+    assert settings.is_file() == (include_vscode == "yes")
+    if include_vscode == "yes":
+        settings_data = json.loads(settings.read_text(encoding="utf-8"))
+        assert "**/.godot" in settings_data["files.exclude"]
